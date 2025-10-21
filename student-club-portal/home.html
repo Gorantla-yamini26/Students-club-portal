@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        // Get a cookie by name
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+        }
+
+        const userRole = getCookie('user_role');
+
+        // Check if the user is a student, if not, redirect them.
+        if (userRole !== 'student') {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>R.V.R. & J.C. College Clubs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html,
+        body {
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: url('https://tse2.mm.bing.net/th/id/OIP.DxyskWiYNOdOnEnsOvK00QHaEj?pid=Api&P=0&h=180') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .head {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #3a7bd5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3a7bd5;
+        }
+
+        .explore-btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 1.1rem;
+            background-color: #ffffffcc;
+            color: #000;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .explore-btn:hover {
+            background-color: #fff;
+        }
+
+        #clubs {
+            padding: 4rem 2rem;
+            background-color: #f5f5f5;
+        }
+
+        #clubs h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+
+        #dept-clubs {
+            padding: 4rem 2rem;
+            background-color: #f9f9f9;
+            margin-top: 16rem;
+        }
+
+        #dept-clubs h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .club-card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .club-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .club-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background-color: #fafafa;
+        }
+
+        .club-card .card-content {
+            padding: 1.5rem;
+        }
+
+        .club-card .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: #111;
+        }
+
+        .club-card .card-content p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .club-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #3a7bd5;
+            font-weight: 500;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #3a7bd5;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .view-details-btn:hover {
+            background: #2c65b8;
+        }
+
+        /* Club Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 1000px;
+            margin: 40px auto;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            color: #aaa;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+
+        /* Login icon */
+        .login-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            z-index: 10;
+        }
+
+
+        .login-icon:hover {
+            background-color: white;
+        }
+
+        .login-icon img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .login-dialog {
+            position: absolute;
+            top: 70px;
+            right: 30px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            width: 260px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            display: none;
+            z-index: 20;
+        }
+
+        .login-dialog h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .login-dialog p,
+        .login-dialog input {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .login-dialog input {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .login-dialog button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            border: none;
+            background-color: #ffffffcc;
+            color: #000;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .login-dialog button:hover {
+            background-color: #fff;
+        }
+
+        /* Registration Form Styles */
+        .registration-form {
+            background: #f9fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .registration-form h3 {
+            color: #3a7bd5;
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #3a7bd5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #2c65b8;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            color: #ecf0f1;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #3a7bd5;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <div class="container">
+            <nav>
+                <div class="logo">R.V.R. & J.C. Clubs</div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#clubs">Clubs</a>
+                    <a href="project.html">Events</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <!-- Login Icon -->
+                <div class="login-icon" onclick="toggleLoginDialog()">
+                    <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Login Icon">
+                </div>
+
+                <!-- Login Dialog -->
+                <div class="login-dialog" id="loginDialog">
+                    <h4>User Details</h4>
+
+                    <label>Email:
+                        <input type="text" id="studentEmail" readonly>
+                    </label>
+
+
+                    <button onclick="logout()"
+                        style="display: block; width: 100%; padding: 8px; margin-top: 10px; background: #ff4757; color: white; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
+
+                </div>
+
+            </nav>
+        </div>
+    </div>
+
+
+
+    <header>
+        <div class="head">
+            <h1>R.V.R. & J.C.</h1>
+            <p>Dive into innovation, creativity, and community with R.V.R. & J.C.’s vibrant student clubs!</p>
+            <a href="#clubs"><button class="explore-btn">Explore Clubs</button></a>
+
+        </div>
+    </header>
+
+    <section id="clubs">
+        <h2>Our College Clubs</h2>
+        <div class="card-grid" id="clubs-container">
+
+            <!-- ✅ All club cards included as you requested -->
+            <div class="club-card">
+                <img src="https://developers.google.com/community/gdg/images/logo-lockup-gdg-horizontal_720.png"
+                    alt="GDG Logo">
+                <div class="card-content">
+                    <h3>Google Developer Group (GDG)</h3>
+                    <p>GDGs are community-driven for those passionate about Google tech. Open to all levels, it fosters
+                        learning and real-world problem solving through peer collaboration.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://news.northeastern.edu/wp-content/uploads/2025/02/dancing_1400_.jpg?w=1024"
+                    alt="Dance Club">
+                <div class="card-content">
+                    <h3>Dance Club</h3>
+                    <p>Showcase your moves and rhythm. The Dance Club organizes energetic events and workshops that
+                        celebrate various dance styles and cultures.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://img-c.udemycdn.com/course/750x422/2726020_8c1d_3.jpg" alt="Singing Club">
+                <div class="card-content">
+                    <h3>Singing Club</h3>
+                    <p>Unleash your vocal talents and harmonies. This club is perfect for aspiring singers who want to
+                        perform, compete, and collaborate with others who share a passion for music.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://d26oc3sg82pgk3.cloudfront.net/files/media/edit/image/53890/article_full%403x.jpg"
+                    alt="Dramatics Club">
+                <div class="card-content">
+                    <h3>Dramatics Club</h3>
+                    <p>Bringing stories to life through stage and script. Participate in plays, skits, and theater
+                        productions that entertain and inspire.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://retractionwatch.com/wp-content/uploads/2018/11/ieee.jpg" alt="IEEE Club">
+                <div class="card-content">
+                    <h3>IEEE Club</h3>
+                    <p>A hub for engineering minds to connect, innovate, and build the future. Stay updated on tech
+                        trends and research through IEEE resources and events.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://t4.ftcdn.net/jpg/03/46/15/61/360_F_346156119_IzQY2GnQXsuwimmpxv7sRRdqmiworJ60.jpg"
+                    alt="Editing Club">
+                <div class="card-content">
+                    <h3>Editing Club</h3>
+                    <p>For the creators and storytellers. The Editing Club focuses on video editing, photo retouching,
+                        and digital storytelling using modern tools.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://images.squarespace-cdn.com/content/v1/5da149f5863db20997888fc3/1602056190431-C0OT2CBBCGKGSL1U0VYC/element5-digital-7oOOcPuHhIk-unsplash.jpg"
+                    alt="Photography Club">
+                <div class="card-content">
+                    <h3>Photography Club</h3>
+                    <p>Capture the world through your lens. Participate in photo walks, exhibitions, and workshops to
+                        refine your skills and creativity.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://spechyd.ac.in/wp-content/uploads/2022/12/logo-10.png" alt="SICO Club">
+                <div class="card-content">
+                    <h3>SICO - Student Cultural Council</h3>
+                    <p>The heart of all cultural affairs in campus. SICO coordinates inter- and intra-college cultural
+                        events and ensures vibrant campus life.</p>
+                </div>
+            </div>
+
+            <div class="club-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbQcqqSmCR7-EVdYkv4NtWCxW-MbulfZmzmg&s"
+                    alt="NCC/NSS">
+                <div class="card-content">
+                    <h3>NCC / NSS</h3>
+                    <p>Building a sense of duty, discipline, and service. Join NCC/NSS to contribute to society,
+                        participate in drills, and lead by example.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+    <!-- Club Details Modal -->
+    <div class="modal" id="clubModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- ✅ All club cards included as you requested -->
+                <div class="club-card">
+                    <img src="https://developers.google.com/community/gdg/images/logo-lockup-gdg-horizontal_720.png"
+                        alt="GDG Logo">
+                    <div class="card-content">
+                        <h3>Google Developer Group (GDG)</h3>
+                        <p>GDGs are community-driven for those passionate about Google tech. Open to all levels, it
+                            fosters
+                            learning and real-world problem solving through peer collaboration.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://news.northeastern.edu/wp-content/uploads/2025/02/dancing_1400_.jpg?w=1024"
+                        alt="Dance Club">
+                    <div class="card-content">
+                        <h3>Dance Club</h3>
+                        <p>Showcase your moves and rhythm. The Dance Club organizes energetic events and workshops that
+                            celebrate various dance styles and cultures.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://img-c.udemycdn.com/course/750x422/2726020_8c1d_3.jpg" alt="Singing Club">
+                    <div class="card-content">
+                        <h3>Singing Club</h3>
+                        <p>Unleash your vocal talents and harmonies. This club is perfect for aspiring singers who want
+                            to
+                            perform, compete, and collaborate with others who share a passion for music.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://d26oc3sg82pgk3.cloudfront.net/files/media/edit/image/53890/article_full%403x.jpg"
+                        alt="Dramatics Club">
+                    <div class="card-content">
+                        <h3>Dramatics Club</h3>
+                        <p>Bringing stories to life through stage and script. Participate in plays, skits, and theater
+                            productions that entertain and inspire.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://retractionwatch.com/wp-content/uploads/2018/11/ieee.jpg" alt="IEEE Club">
+                    <div class="card-content">
+                        <h3>IEEE Club</h3>
+                        <p>A hub for engineering minds to connect, innovate, and build the future. Stay updated on tech
+                            trends and research through IEEE resources and events.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://t4.ftcdn.net/jpg/03/46/15/61/360_F_346156119_IzQY2GnQXsuwimmpxv7sRRdqmiworJ60.jpg"
+                        alt="Editing Club">
+                    <div class="card-content">
+                        <h3>Editing Club</h3>
+                        <p>For the creators and storytellers. The Editing Club focuses on video editing, photo
+                            retouching,
+                            and digital storytelling using modern tools.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://images.squarespace-cdn.com/content/v1/5da149f5863db20997888fc3/1602056190431-C0OT2CBBCGKGSL1U0VYC/element5-digital-7oOOcPuHhIk-unsplash.jpg"
+                        alt="Photography Club">
+                    <div class="card-content">
+                        <h3>Photography Club</h3>
+                        <p>Capture the world through your lens. Participate in photo walks, exhibitions, and workshops
+                            to
+                            refine your skills and creativity.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://spechyd.ac.in/wp-content/uploads/2022/12/logo-10.png" alt="SICO Club">
+                    <div class="card-content">
+                        <h3>SICO - Student Cultural Council</h3>
+                        <p>The heart of all cultural affairs in campus. SICO coordinates inter- and intra-college
+                            cultural
+                            events and ensures vibrant campus life.</p>
+                    </div>
+                </div>
+
+                <div class="club-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbQcqqSmCR7-EVdYkv4NtWCxW-MbulfZmzmg&s"
+                        alt="NCC/NSS">
+                    <div class="card-content">
+                        <h3>NCC / NSS</h3>
+                        <p>Building a sense of duty, discipline, and service. Join NCC/NSS to contribute to society,
+                            participate in drills, and lead by example.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- ...existing code... -->
+
+    <!-- ✅ Dialogflow Chatbot Integration -->
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger intent="WELCOME" chat-title="RVRJC_Chatbot" agent-id="e235b37e-ea25-4b26-912f-48843754e8bb"
+        language-code="en"></df-messenger>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>RVR & JC College of Engineering</p>
+                <p>Guntur, Andhra Pradesh</p>
+                <p>Email: info@rvrjc.ac.in</p>
+                <p>Phone: +91 863 222 1234</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#home" style="color: #ecf0f1;">Home</a></p>
+                <p><a href="#clubs" style="color: #ecf0f1;">Clubs</a></p>
+                <p><a href="#events" style="color: #ecf0f1;">Events</a></p>
+                <p><a href="#about" style="color: #ecf0f1;">About</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 RVRJC College Clubs. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+
+        const clubs = [
+            {
+                id: 1,
+                name: "Google Developer Group (GDG)",
+                description: "GDGs are community-driven for those passionate about Google tech. Open to all levels, it fosters learning and real-world problem solving through peer collaboration.",
+                image: "https://developers.google.com/community/gdg/images/logo-lockup-gdg-horizontal_720.png",
+                members: 350,
+                events: 24,
+                projects: 15,
+                coordinators: [
+                    { name: "Dr. Rajesh Kumar", email: "rajesh.kumar@rvrjc.edu.in", phone: "+91 9876543210", role: "Faculty Coordinator" },
+                    { name: "Priya Sharma", email: "priya.sharma@rvrjc.edu.in", phone: "+91 9123456789", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Android Development Workshop", date: "2023-11-15", venue: "Tech Lab 3", time: "10:00 AM - 4:00 PM" },
+                    { name: "Google Cloud Study Jam", date: "2023-12-05", venue: "Seminar Hall 2", time: "2:00 PM - 5:00 PM" },
+                    { name: "Flutter Hackathon", date: "2024-01-20", venue: "Innovation Center", time: "10:00 AM (Day 1) - 10:00 AM (Day 2)" }
+                ],
+                contactPerson: { name: "Anil Reddy", email: "anil.reddy@rvrjc.edu.in", phone: "+91 9876543210" }
+            },
+            {
+                id: 2,
+                name: "Dance Club",
+                description: "Showcase your moves and rhythm. The Dance Club organizes energetic events and workshops that celebrate various dance styles and cultures.",
+                image: "https://news.northeastern.edu/wp-content/uploads/2025/02/dancing_1400_.jpg?w=1024",
+                members: 200,
+                events: 18,
+                projects: 8,
+                coordinators: [
+                    { name: "Dr. Sunita Patel", email: "sunita.patel@rvrjc.edu.in", phone: "+91 9765432109", role: "Faculty Coordinator" },
+                    { name: "Rahul Verma", email: "rahul.verma@rvrjc.edu.in", phone: "+91 9234567890", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Classical Dance Workshop", date: "2023-11-20", venue: "Auditorium", time: "3:00 PM - 6:00 PM" },
+                    { name: "Inter-College Dance Competition", date: "2023-12-12", venue: "Main Ground", time: "10:00 AM - 5:00 PM" }
+                ],
+                contactPerson: { name: "Meera Desai", email: "meera.desai@rvrjc.edu.in", phone: "+91 9123456780" }
+            },
+            {
+                id: 3,
+                name: "Singing Club",
+                description: "Unleash your vocal talents and harmonies. This club is perfect for aspiring singers who want to perform, compete, and collaborate with others who share a passion for music.",
+                image: "https://img-c.udemycdn.com/course/750x422/2726020_8c1d_3.jpg",
+                members: 180,
+                events: 15,
+                projects: 6,
+                coordinators: [
+                    { name: "Dr. Anjali Mehta", email: "anjali.mehta@rvrjc.edu.in", phone: "+91 9654321098", role: "Faculty Coordinator" },
+                    { name: "Karan Singh", email: "karan.singh@rvrjc.edu.in", phone: "+91 9345678901", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Voice Training Sessions", date: "2023-11-10", venue: "Music Room", time: "4:00 PM - 6:00 PM" },
+                    { name: "Annual Singing Competition", date: "2023-12-15", venue: "Auditorium", time: "2:00 PM - 7:00 PM" }
+                ],
+                contactPerson: { name: "Sneha Reddy", email: "sneha.reddy@rvrjc.edu.in", phone: "+91 9456789012" }
+            },
+            {
+                id: 4,
+                name: "Dramatics Club",
+                description: "Bringing stories to life through stage and script. Participate in plays, skits, and theater productions that entertain and inspire.",
+                image: "https://d26oc3sg82pgk3.cloudfront.net/files/media/edit/image/53890/article_full%403x.jpg",
+                members: 120,
+                events: 12,
+                projects: 10,
+                coordinators: [
+                    { name: "Dr. Vikram Singh", email: "vikram.singh@rvrjc.edu.in", phone: "+91 9123456789", role: "Faculty Coordinator" },
+                    { name: "Neha Gupta", email: "neha.gupta@rvrjc.edu.in", phone: "+91 9234567890", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Acting Workshop", date: "2023-11-25", venue: "Auditorium", time: "2:00 PM - 5:00 PM" },
+                    { name: "Annual Drama Festival", date: "2023-12-20", venue: "Main Auditorium", time: "6:00 PM - 9:00 PM" }
+                ],
+                contactPerson: { name: "Rahul Mehta", email: "rahul.mehta@rvrjc.edu.in", phone: "+91 9345678901" }
+            },
+            {
+                id: 5,
+                name: "IEEE Club",
+                description: "A hub for engineering minds to connect, innovate, and build the future. Stay updated on tech trends and research through IEEE resources and events.",
+                image: "https://retractionwatch.com/wp-content/uploads/2018/11/ieee.jpg",
+                members: 300,
+                events: 20,
+                projects: 25,
+                coordinators: [
+                    { name: "Dr. Suresh Kumar", email: "suresh.kumar@rvrjc.edu.in", phone: "+91 9876543210", role: "Faculty Coordinator" },
+                    { name: "Amit Patel", email: "amit.patel@rvrjc.edu.in", phone: "+91 9123456789", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Tech Symposium", date: "2023-11-30", venue: "Seminar Hall", time: "9:00 AM - 5:00 PM" },
+                    { name: "Robotics Workshop", date: "2023-12-10", venue: "Tech Lab 2", time: "10:00 AM - 4:00 PM" }
+                ],
+                contactPerson: { name: "Priya Reddy", email: "priya.reddy@rvrjc.edu.in", phone: "+91 9234567890" }
+            },
+            {
+                id: 6,
+                name: "Editing Club",
+                description: "For the creators and storytellers. The Editing Club focuses on video editing, photo retouching, and digital storytelling using modern tools.",
+                image: "https://t4.ftcdn.net/jpg/03/46/15/61/360_F_346156119_IzQY2GnQXsuwimmpxv7sRRdqmiworJ60.jpg",
+                members: 150,
+                events: 15,
+                projects: 12,
+                coordinators: [
+                    { name: "Dr. Anjali Sharma", email: "anjali.sharma@rvrjc.edu.in", phone: "+91 9765432109", role: "Faculty Coordinator" },
+                    { name: "Ravi Kumar", email: "ravi.kumar@rvrjc.edu.in", phone: "+91 9234567890", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Video Editing Workshop", date: "2023-11-18", venue: "Computer Lab 4", time: "2:00 PM - 5:00 PM" },
+                    { name: "Short Film Competition", date: "2023-12-08", venue: "Auditorium", time: "3:00 PM - 6:00 PM" }
+                ],
+                contactPerson: { name: "Sneha Desai", email: "sneha.desai@rvrjc.edu.in", phone: "+91 9345678901" }
+            },
+            {
+                id: 7,
+                name: "Photography Club",
+                description: "Capture the world through your lens. Participate in photo walks, exhibitions, and workshops to refine your skills and creativity.",
+                image: "https://images.squarespace-cdn.com/content/v1/5da149f5863db20997888fc3/1602056190431-C0OT2CBBCGKGSL1U0VYC/element5-digital-7oOOcPuHhIk-unsplash.jpg",
+                members: 180,
+                events: 16,
+                projects: 14,
+                coordinators: [
+                    { name: "Dr. Rajiv Malhotra", email: "rajiv.malhotra@rvrjc.edu.in", phone: "+91 9876543210", role: "Faculty Coordinator" },
+                    { name: "Sanjay Verma", email: "sanjay.verma@rvrjc.edu.in", phone: "+91 9123456789", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Photography Workshop", date: "2023-11-22", venue: "Art Room", time: "10:00 AM - 1:00 PM" },
+                    { name: "Photo Exhibition", date: "2023-12-18", venue: "College Gallery", time: "10:00 AM - 4:00 PM" }
+                ],
+                contactPerson: { name: "Anita Reddy", email: "anita.reddy@rvrjc.edu.in", phone: "+91 9234567890" }
+            },
+            {
+                id: 8,
+                name: "SICO - Student Cultural Council",
+                description: "The heart of all cultural affairs in campus. SICO coordinates inter- and intra-college cultural events and ensures vibrant campus life.",
+                image: "https://spechyd.ac.in/wp-content/uploads/2022/12/logo-10.png",
+                members: 50,
+                events: 30,
+                projects: 20,
+                coordinators: [
+                    { name: "Dr. Meena Kapoor", email: "meena.kapoor@rvrjc.edu.in", phone: "+91 9765432109", role: "Faculty Coordinator" },
+                    { name: "Vikram Singh", email: "vikram.singh@rvrjc.edu.in", phone: "+91 9234567890", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Cultural Fest", date: "2023-12-01", venue: "Main Ground", time: "9:00 AM - 9:00 PM" },
+                    { name: "Talent Hunt", date: "2023-11-28", venue: "Auditorium", time: "2:00 PM - 6:00 PM" }
+                ],
+                contactPerson: { name: "Ritu Patel", email: "ritu.patel@rvrjc.edu.in", phone: "+91 9345678901" }
+            },
+            {
+                id: 9,
+                name: "NCC / NSS",
+                description: "Building a sense of duty, discipline, and service. Join NCC/NSS to contribute to society, participate in drills, and lead by example.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbQcqqSmCR7-EVdYkv4NtWCxW-MbulfZmzmg&s",
+                members: 250,
+                events: 25,
+                projects: 18,
+                coordinators: [
+                    { name: "Dr. Ramesh Kumar", email: "ramesh.kumar@rvrjc.edu.in", phone: "+91 9876543210", role: "Faculty Coordinator" },
+                    { name: "Anil Sharma", email: "anil.sharma@rvrjc.edu.in", phone: "+91 9123456789", role: "Student President" }
+                ],
+                eventsList: [
+                    { name: "Social Service Camp", date: "2023-11-25", venue: "Village Outreach", time: "8:00 AM - 5:00 PM" },
+                    { name: "Drill Competition", date: "2023-12-05", venue: "Parade Ground", time: "9:00 AM - 12:00 PM" }
+                ],
+                contactPerson: { name: "Rajesh Reddy", email: "rajesh.reddy@rvrjc.edu.in", phone: "+91 9234567890" }
+            }
+        ];
+
+        // Initialize registrations in localStorage if not exists
+        if (!localStorage.getItem('registrations')) {
+            localStorage.setItem('registrations', JSON.stringify({}));
+        }
+
+        // Function to toggle login dialog
+        function toggleLoginDialog() {
+            const dialog = document.getElementById('loginDialog');
+            dialog.style.display = dialog.style.display === 'block' ? 'none' : 'block';
+
+            // Check if user is logged in
+            const userEmail = localStorage.getItem('userEmail');
+            if (userEmail) {
+                document.getElementById('studentEmail').value = userEmail;
+            }
+        }
+
+        // Function to handle logout
+        function logout() {
+            localStorage.removeItem('userEmail');
+            document.getElementById('loginDialog').style.display = 'none';
+            alert('You have been logged out successfully!');
+        }
+
+        // Function to show club details
+        function showClubDetails(clubId) {
+            const club = clubs.find(c => c.id === clubId);
+            if (!club) return;
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <h2>${club.name}</h2>
+                <img src="${club.image}" alt="${club.name}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin: 15px 0;">
+                <p>${club.description}</p>
+                
+                <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                    <div style="text-align: center;">
+                        <h3>${club.members}</h3>
+                        <p>Members</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3>${club.events}</h3>
+                        <p>Events</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3>${club.projects}</h3>
+                        <p>Projects</p>
+                    </div>
+                </div>
+                
+                <h3>Coordinators</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 15px 0;">
+                    ${club.coordinators.map(coord => `
+                        <div style="background: #f0f5ff; padding: 15px; border-radius: 8px; flex: 1; min-width: 200px;">
+                            <h4>${coord.name}</h4>
+                            <p>${coord.role}</p>
+                            <p>Email: ${coord.email}</p>
+                            <p>Phone: ${coord.phone}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <h3>Upcoming Events</h3>
+                <div style="margin: 15px 0;">
+                    ${club.eventsList.map(event => `
+                        <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                            <h4>${event.name}</h4>
+                            <p>Date: ${event.date} | Time: ${event.time}</p>
+                            <p>Venue: ${event.venue}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <h3>Contact Person</h3>
+                <div style="background: #f0f5ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <h4>${club.contactPerson.name}</h4>
+                    <p>Email: ${club.contactPerson.email}</p>
+                    <p>Phone: ${club.contactPerson.phone}</p>
+                </div>
+                
+                <!-- Registration Form -->
+                <div class="registration-form">
+                    <h3>Register for ${club.name}</h3>
+                    <form id="registrationForm" onsubmit="handleRegistration(event, ${clubId})">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+
+                            
+                            <div class="form-group">
+                                <label for="rollNo">Roll Number *</label>
+                                <input type="text" id="rollNo" name="rollNo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="CSE">Computer Science & Engineering</option>
+                                    <option value="ECE">Electronics & Communication Engineering</option>
+                                    <option value="EEE">Electrical & Electronics Engineering</option>
+                                    <option value="MECH">Mechanical Engineering</option>
+                                    <option value="CIVIL">Civil Engineering</option>
+                                    <option value="IT">Information Technology</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="year">Year of Study</label>
+                                <select id="year" name="year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="section">Section</label>
+                                <input type="text" id="section" name="section" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reason">Why do you want to join this club?</label>
+                            <textarea id="reason" name="reason" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Registration</button>
+                    </form>
+                </div>
+            `;
+
+            // Show the modal
+            document.getElementById('clubModal').style.display = 'block';
+        }
+
+        // Function to handle registration
+        /*function handleRegistration(event, clubId) {
+            event.preventDefault();
+
+            // Check if user is logged in
+            const userEmail = localStorage.getItem('userEmail');
+            if (!userEmail) {
+                alert('Please log in first to register for a club.');
+                return;
+            }
+
+            // Get form data
+            const formData = new FormData(event.target);
+            const registrationData = {
+                fullName: formData.get('fullName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                department: formData.get('department'),
+                year: formData.get('year'),
+                section: formData.get('section'),
+                reason: formData.get('reason'),
+                clubId: clubId,
+                registrationDate: new Date().toISOString()
+            };
+
+            // Save registration to localStorage
+            const registrations = JSON.parse(localStorage.getItem('registrations'));
+            if (!registrations[clubId]) {
+                registrations[clubId] = [];
+            }
+
+            // Check if user already registered for this club
+            const existingRegistration = registrations[clubId].find(reg => reg.email === userEmail);
+            if (existingRegistration) {
+                alert('You have already registered for this club.');
+                return;
+            }
+
+            registrations[clubId].push(registrationData);
+            localStorage.setItem('registrations', JSON.stringify(registrations));
+
+            alert('Registration successful! You have been added to the club.');
+            event.target.reset();
+        }*/
+
+
+        function handleRegistration(event, clubId) {
+            event.preventDefault();
+
+            // Get the form element
+            const form = event.target;
+            const formData = new FormData(form);
+
+            // Add the action and clubId to the form data
+            formData.append('action', 'join_club');
+            formData.append('clubId', clubId);
+
+            // Send data to the PHP script
+            fetch('club_actions.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    if (data.status === 'success') {
+                        // Close the modal and reset the form on success
+                        form.closest('.modal').style.display = 'none';
+                        form.reset();
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('An error occurred during registration.');
+                });
+        }
+
+        // Close modal when clicking on X
+        document.getElementById('closeModal').addEventListener('click', function () {
+            document.getElementById('clubModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function (event) {
+            if (event.target === document.getElementById('clubModal')) {
+                document.getElementById('clubModal').style.display = 'none';
+            }
+        });
+
+        // Add event listeners to club cards
+        document.addEventListener('DOMContentLoaded', function () {
+            const clubCards = document.querySelectorAll('.club-card');
+            clubCards.forEach((card, index) => {
+                // Add a button to each card
+                const button = document.createElement('button');
+                button.className = 'view-details-btn';
+                button.textContent = 'View Details & Register';
+                button.onclick = function () {
+                    showClubDetails(index + 1);
+                };
+
+                // Add stats section
+                const stats = document.createElement('div');
+                stats.className = 'club-stats';
+                stats.innerHTML = `
+                    <span>${clubs[index].members} Members</span>
+                    <span>${clubs[index].events} Events</span>
+                `;
+
+                // Add to card content
+                const cardContent = card.querySelector('.card-content');
+                cardContent.appendChild(stats);
+                cardContent.appendChild(button);
+            });
+
+            // Check if user is logged in
+            const userEmail = getCookie('user_email');
+            if (userEmail) {
+                document.getElementById('studentEmail').value = userEmail;
+            }
+        });
+        function toggleLoginDialog() {
+            const dialog = document.getElementById('loginDialog');
+            dialog.style.display = dialog.style.display === 'block' ? 'none' : 'block';
+        }
+
+
+        /*window.onload = function () {
+            const userEmail = localStorage.getItem('userEmail');
+            if (userEmail) {
+                document.getElementById('studentEmail').value = userEmail;
+            } else {
+                document.getElementById('studentEmail').value = '';
+                window.location.href = 'Index.html';
+            }
+        };*/
+
+
+        function logout() {
+            // Send logout action to auth.php
+            fetch('auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'action=logout'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Remove the user role cookie on logout
+                        document.cookie = "user_role=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('Logout failed.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    alert('An error occurred during logout.');
+                });
+        }
+
+        document.addEventListener('click', function (e) {
+            const dialog = document.getElementById('loginDialog');
+            const icon = document.querySelector('.login-icon');
+            if (!dialog.contains(e.target) && !icon.contains(e.target)) {
+                dialog.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            const encodedEmail = getCookie('user_email');
+            if (encodedEmail) {
+                const decodedEmail = decodeURIComponent(encodedEmail);
+                document.getElementById('studentEmail').value = decodedEmail;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>R.V.R. & J.C. College Clubs - Event Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://rvrjcce.ac.in/Chemistry/ximages/004..HN.jpg') center/cover no-repeat;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .nav-container {
+            background-color: #2c3e50;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            margin: 0.3rem;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #34495e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .events-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-header {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .event-date {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .event-club {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-name {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .event-details {
+            margin-bottom: 1rem;
+        }
+
+        .event-detail {
+            display: flex;
+            margin-bottom: 0.7rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            min-width: 80px;
+            color: #7f8c8d;
+        }
+
+        .detail-value {
+            flex: 1;
+        }
+
+        .prize-highlight {
+            background-color: #ffeaa7;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .no-events {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .register-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .register-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #34495e;
+        }
+
+        .modal-title {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .form-submit {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .form-submit:hover {
+            background-color: #219653;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>R.V.R. & J.C. College Events</h1>
+            <p>Explore all upcoming events, competitions, and activities across our vibrant student clubs</p>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <nav>
+            <a href="#dance">Dance</a>
+            <a href="#singing">Singing</a>
+            <a href="#dramatics">Dramatics</a>
+            <a href="#editing">Editing</a>
+            <a href="#photography">Photography</a>
+            <a href="#cultural">Cultural</a>
+            <a href="#ncc">NCC/NSS</a>
+            <a href="#knowledge">Knowledge</a>
+            <a href="#arts">Arts & Literature</a>
+            <a href="#sports">Sports & Yoga</a>
+            <a href="#digital">Digital</a>
+        </nav>
+    </div>
+    <section id="approved-events" class="events-section">
+        <h2 class="section-title">Upcoming Approved Events</h2>
+        <div id="approved-event-grid" class="event-grid">
+            <div class="no-events">Loading approved events...</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Dance Club Events -->
+        <section id="dance" class="events-section">
+            <h2 class="section-title">Dance Club Events</h2>
+            <div class="event-grid" id="dance-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">17th & 18th Oct 2025</div>
+                        <div class="event-club">CLUB WALTZ</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Dance Competitions</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Classical Dance, Folk Dance, Old is Gold, Western Dance (Solo
+                                    & Group) & Jodi
+                                    Round</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">OAT</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">12:00 Noon</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: Group I - Rs. 3000; II - Rs. 2000; III - Rs. 1500; Solo I - Rs. 1500; II - Rs.
+                            1000; III -
+                            Rs. 750
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">3rd Mar 2026</div>
+                        <div class="event-club">Faculty Events</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Antakshari & Dance Competitions</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Antakshari & Dance Competitions for Faculty</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">1:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Singing Club Events -->
+        <section id="singing" class="events-section">
+            <h2 class="section-title">Singing Club Events</h2>
+            <div class="event-grid" id="singing-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">30th Jan 2026</div>
+                        <div class="event-club">Music Club</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Music Competition</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Classical / Western / Light Music / Rap / Beat Boxing (Solo &
+                                    Group); Kriti
+                                    (own song) Composition with music band</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: Group I - Rs. 3000; II - Rs. 2000; III - Rs. 1500; Solo I - Rs. 1500; II - Rs.
+                            1000; III -
+                            Rs. 750
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dramatics Club Events -->
+        <section id="dramatics" class="events-section">
+            <h2 class="section-title">Dramatics Club Events</h2>
+            <div class="event-grid" id="dramatics-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">12th - 25th Sep 2025</div>
+                        <div class="event-club">CLUB THEATRIX</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">MIME & Puppet Show</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">MIME (Group) and Puppet Show</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall & Decennial Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 2000; II - Rs. 1500; III - Rs. 1000
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editing Club Events -->
+        <section id="editing" class="events-section">
+            <h2 class="section-title">Editing Club Events</h2>
+            <div class="event-grid" id="editing-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">14th - 25th Aug 2025</div>
+                        <div class="event-club">Club Spectrum</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Short Film Competition</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Any short film with time limit of 15 minutes</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photography Club Events -->
+        <section id="photography" class="events-section">
+            <h2 class="section-title">Photography Club Events</h2>
+            <div class="event-grid" id="photography-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">8th - 25th Aug 2025</div>
+                        <div class="event-club">Photography Club</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Photography Contest</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Photography contest</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: Best 1 film Rs. 4000; Best 1 film Rs. 2500; Best Director Rs. 1500; Best Editor
+                            Rs. 1500
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cultural Council Events -->
+        <section id="cultural" class="events-section">
+            <h2 class="section-title">Student Cultural Council Events</h2>
+            <div class="event-grid" id="cultural-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">26th Dec 2025</div>
+                        <div class="event-club">COLORIDO – 2025</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Cultural & Sports Competitions</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Cultural & Sports Competitions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">27th Dec 2025</div>
+                        <div class="event-club">COLORIDO – 2026</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Technical & Sports Competitions</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Technical & Sports Competitions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">4th Mar 2026</div>
+                        <div class="event-club">Annual Day</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">41st Annual Day Celebrations</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Annual Day celebrations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NCC/NSS Events -->
+        <section id="ncc" class="events-section">
+            <h2 class="section-title">NCC / NSS Events</h2>
+            <div class="event-grid" id="ncc-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">24th Oct 2025</div>
+                        <div class="event-club">Helping Hands</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Community Service</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Orphange, Blind School, Aged Home etc. (Charity/Community
+                                    Service)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Club Events -->
+        <section id="knowledge" class="events-section">
+            <h2 class="section-title">Knowledge Club Events</h2>
+            <div class="event-grid" id="knowledge-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">19th - 25th Jul 2025</div>
+                        <div class="event-club">CLUB SPARK</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Technical Presentations</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Paper Presentation; Software Development & Technical working
+                                    models</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 3000; II - Rs. 2000
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">26th Jul 2025</div>
+                        <div class="event-club">Renewable Energy Club</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Energy Presentation</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Poster Presentation & Guest Lecture</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 3000; II - Rs. 2000; III - Rs. 1500
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">1st - 25th Aug 2025</div>
+                        <div class="event-club">Club InspiraZe</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Inspirational Talk</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Inspirational Talk</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">OAT</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">20th - 25th Sep 2025</div>
+                        <div class="event-club">CLUB ENDEAVOUR</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Literary Events</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">General Quiz & Visible Narration</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall; Decennial Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 1500; II - Rs. 1000; III - Rs. 750
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arts & Literature Events -->
+        <section id="arts" class="events-section">
+            <h2 class="section-title">Arts & Literature Events</h2>
+            <div class="event-grid" id="arts-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">30th Aug 2025</div>
+                        <div class="event-club">RED ANTS</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Fine Arts Competition</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Face Painting; Pencil Shading; Conceptual Painting; Outfit
+                                    Designing</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">OAT</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 1500; II - Rs. 1000; III - Rs. 750
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">15th Sep 2025</div>
+                        <div class="event-club">Engineer's Day</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Engineer's Day Celebrations</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">OAT</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">10:00 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">12th Dec 2025</div>
+                        <div class="event-club">Recondite Writer's Club</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Poetry Competition</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Poetry</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 1500; II - Rs. 1000; III - Rs. 750
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">2nd Jan 2026</div>
+                        <div class="event-club">RED ANTS</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Rangoli & Kites Competition</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Rangoli & Kites competition</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Portico & SJB ground</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 1500; II - Rs. 1000; III - Rs. 750; Consolation prizes
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">26th Feb 2026</div>
+                        <div class="event-club">Club Tone</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Book Discussion</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Talk about a general book</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Portico & SJB ground</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">1:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">2nd Mar 2026</div>
+                        <div class="event-club">Faculty Events</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Fine Arts Competitions</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Fine Arts Competitions for Faculty</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">1:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 1500; II - Rs. 1000; III - Rs. 750
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sports & Yoga Events -->
+        <section id="sports" class="events-section">
+            <h2 class="section-title">Sports & Yoga Events</h2>
+            <div class="event-grid" id="sports-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">21st - 25th Jun 2025</div>
+                        <div class="event-club">International Yoga Day</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Yoga Session</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Yoga</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">OAT</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">1:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Club Events -->
+        <section id="digital" class="events-section">
+            <h2 class="section-title">Digital Club Events</h2>
+            <div class="event-grid" id="digital-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">10th Oct 2025</div>
+                        <div class="event-club">Digital Club</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Digital Creation</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Website Development & Anime making video</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">1:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 3000; II - Rs. 2000; III - Rs. 1500
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <div class="event-date">13th Feb 2026</div>
+                        <div class="event-club">Digital Club</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-name">Design Competition</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <span class="detail-label">Event:</span>
+                                <span class="detail-value">Logo / Poster Design</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Venue:</span>
+                                <span class="detail-value">SJB Seminar Hall</span>
+                            </div>
+                            <div class="event-detail">
+                                <span class="detail-label">Time:</span>
+                                <span class="detail-value">2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="prize-highlight">
+                            Cash Prizes: I - Rs. 1500; II - Rs. 1000; III - Rs. 750
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+
+    <a href="#" class="back-to-top">↑</a>
+
+    <footer>
+        <p>RVRJC College Clubs & Events</p>
+        <p>© 2025 All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Back to top button functionality
+        const backToTopButton = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Event Registration</h2>
+            <form id="registrationForm">
+                <input type="hidden" id="eventIdHidden">
+
+
+
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" readonly>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rollNo">Roll Number *</label>
+                        <input type="text" id="rollNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science & Engineering</option>
+                            <option value="ECE">Electronics & Communication Engineering</option>
+                            <option value="EEE">Electrical & Electronics Engineering</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Academic Year *</label>
+                    <select id="year" required>
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamMembers">Team Members (if group event)</label>
+                    <textarea id="teamMembers"
+                        placeholder="Enter names and roll numbers of team members separated by commas"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialRequirements">Special Requirements</label>
+                    <textarea id="specialRequirements" placeholder="Any special requirements or notes"></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Submit Registration</button>
+
+                <div class="success-message" id="successMessage">
+                    Registration successful! You will receive a confirmation email shortly.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Registration functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('registrationModal');
+            const closeBtn = document.querySelector('.close-modal');
+            const registrationForm = document.getElementById('registrationForm');
+            const eventNameInput = document.getElementById('eventName');
+            const successMessage = document.getElementById('successMessage');
+
+            // Add register buttons to all event cards
+            const eventCards = document.querySelectorAll('.event-card');
+            eventCards.forEach(card => {
+                const registerBtn = document.createElement('button');
+                registerBtn.className = 'register-btn';
+                registerBtn.textContent = 'Register Now';
+                registerBtn.addEventListener('click', function () {
+                    const eventName = card.querySelector('.event-name').textContent;
+                    const eventDate = card.querySelector('.event-date').textContent;
+                    const eventClub = card.querySelector('.event-club').textContent;
+
+                    eventNameInput.value = `${eventName} (${eventDate} - ${eventClub})`;
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                });
+
+                card.querySelector('.event-content').appendChild(registerBtn);
+            });
+
+            // Close modal
+            closeBtn.addEventListener('click', function () {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Form submission
+            registrationForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const payload = {
+                    action: 'register_event',
+                    event_id: document.getElementById('eventIdHidden').value,
+                    name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    roll_no: document.getElementById('rollNo').value,
+                    department: document.getElementById('department').value,
+                    year: document.getElementById('year').value,
+                    team_members: document.getElementById('teamMembers').value,
+                    special_requirements: document.getElementById('specialRequirements').value
+                };
+
+                fetch('admin_api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        successMessage.style.display = 'block';
+                        setTimeout(() => {
+                            registrationForm.reset();
+                            successMessage.style.display = 'none';
+                            modal.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 2000);
+                    });
+
+                // Here you would typically send the data to a server
+                // For this example, we'll just show a success message
+
+                successMessage.style.display = 'block';
+
+                // Reset form after 2 seconds
+                setTimeout(function () {
+                    registrationForm.reset();
+                    successMessage.style.display = 'none';
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 2000);
+            });
+        });
+
+        /*fetch('getevents.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Use data.events to populate the event cards
+                    renderEvents(data.events);
+                } else {
+                    alert('Error fetching events!');
+                }
+            })
+            .catch(error => {
+                alert('Network error');
+            });*/
+
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('admin_api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'approved_events' })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        data.events.forEach(event => {
+                            const clubKey = mapClubToSection(event.club_name);
+                            console.log('Club:', event.club_name, '→ Section:', clubKey);
+                            const clubGrid = document.getElementById(`${clubKey}-grid`);
+                            const approvedGrid = document.getElementById('approved-event-grid');
+
+                            const card = document.createElement('div');
+                            card.className = 'event-card';
+                            card.innerHTML = `
+                                <div class="event-header">
+                                <div class="event-date">${event.event_date}</div>
+                                <div class="event-club">${event.club_name}</div>
+                                </div>
+                                <div class="event-content">
+                                <h3 class="event-name">${event.name}</h3>
+                                <div class="event-details">
+                                 <div class="event-detail"><span class="detail-label">Venue:</span><span class="detail-value">${event.venue}</span></div>
+                                 <div class="event-detail"><span class="detail-label">Time:</span><span class="detail-value">${event.event_time}</span></div>
+                                 <div class="event-detail"><span class="detail-label">Description:</span><span class="detail-value">${event.description}</span></div>
+                                 </div>
+                                <button class="register-btn" onclick="openRegistrationModal(${event.id}, '${event.name.replace(/'/g, "\\'")}', '${event.event_date.replace(/'/g, "\\'")}', '${event.club_name.replace(/'/g, "\\'")}')">Register</button>
+                                 </div>
+                                `;
+
+                            //if (clubGrid) clubGrid.appendChild(card);
+                            if (approvedGrid) {
+                                // Remove "Loading approved events..." if still present
+                                const loadingMsg = approvedGrid.querySelector('.no-events');
+                                if (loadingMsg) approvedGrid.removeChild(loadingMsg);
+                                approvedGrid.appendChild(card.cloneNode(true));
+                            }
+                        });
+                    }
+                });
+        });
+
+        function mapClubToSection(name) {
+            name = name.toLowerCase();
+            if (name.includes('dance')) return 'dance';
+            if (name.includes('music') || name.includes('singing')) return 'singing';
+            if (name.includes('dramatics') || name.includes('theatrix')) return 'dramatics';
+            if (name.includes('editing') || name.includes('spectrum')) return 'editing';
+            if (name.includes('photo')) return 'photography';
+            if (name.includes('cultural') || name.includes('colorido')) return 'cultural';
+            if (name.includes('ncc') || name.includes('nss') || name.includes('helping')) return 'ncc';
+            if (name.includes('spark') || name.includes('knowledge') || name.includes('energy') || name.includes('inspira')) return 'knowledge';
+            if (name.includes('arts') || name.includes('literature') || name.includes('endeavour')) return 'arts';
+            if (name.includes('sports') || name.includes('yoga')) return 'sports';
+            if (name.includes('digital')) return 'digital';
+            if (name.includes('quiz')) return 'knowledge';
+            return 'approved-event'; // fallback
+        }
+
+
+        function openRegistrationModal(eventId, name, date, club) {
+            const idInput = document.getElementById('eventIdHidden');
+            const nameInput = document.getElementById('eventName');
+            const modal = document.getElementById('registrationModal');
+
+            if (!idInput || !nameInput || !modal) {
+                console.error('Modal inputs not found');
+                return;
+            }
+
+            idInput.value = eventId;
+            nameInput.value = `${name} (${date} - ${club})`;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+    </script>
+</body>
+
+</html>
